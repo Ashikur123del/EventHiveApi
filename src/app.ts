@@ -2,13 +2,14 @@
 import express, { type Application, type Request, type Response } from "express"
 import config from "./config/env";
 import cors from "cors"
+import globalErrorHandler, { notFound } from "./middleware/globalErrorHandler";
+import { authRouter } from "./modules/auth/auth.route";
 
 
 const app : Application = express()
 
 app.use(express.json())
 app.use(cors())
-
 
 
 app.get("/", (req: Request, res: Response) => {
@@ -19,8 +20,10 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-app.listen(config.port, () => {
-    console.log(`Server is Running Here ${config.port}`)
-})
+app.use('/api/v1/auth', authRouter)
+
+
+app.use(globalErrorHandler)
+app.use(notFound)
 
 export default app
