@@ -10,6 +10,7 @@ const auth = (...roles: Role[]) => {
   return (req: Request, res: Response, next: NextFunction) => {
     
     const header = req.headers.authorization;
+    
     if (!header) {
       throw new AppError(401, "Authentication token is missing");
     }
@@ -45,7 +46,7 @@ const auth = (...roles: Role[]) => {
       throw new AppError(401, "Invalid authentication token");
     }
 
-    // 3. role ঠিক আছে কিনা
+  
     if (roles.length > 0 && !roles.includes(decoded.role)) {
       throw new AppError(403, "You do not have permission to perform this action");
     }

@@ -1,5 +1,6 @@
 import app from "./app";
-import initDB from "./config/db";
+import { initDB } from "./config/db";
+
 import config from "./config/env";
 
 

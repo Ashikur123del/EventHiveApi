@@ -1,7 +1,6 @@
 
 import { pool } from "../../config/db";
 import type { Role } from "../../types";
-import type { PublicUser, UserRow } from "./auth.interface";
 
 const findByEmail = async (email: string) => {
   const result = await pool.query(

@@ -4,10 +4,11 @@ import { AppError } from "../../utils/AppError";
 import { authRepository } from "./auth.repository";
 import bcrypt from "bcryptjs";
 import config from "../../config/env";
+import type { LoginInput, SignupInput } from "./auth.interface";
 
 const SALT_ROUNDS = 10; 
 
-const signupIntoDB = async (payload: any) => {
+const signupIntoDB = async (payload: SignupInput) => {
   const existing = await authRepository.findByEmail(payload.email);
   if (existing) {
     throw new AppError(409, "Email already registered");
@@ -23,7 +24,7 @@ const signupIntoDB = async (payload: any) => {
   });
 };
 
-const loginFromDB = async (payload: any) => {
+const loginFromDB = async (payload: LoginInput) => {
   const user = await authRepository.findByEmail(payload.email);
   const passwordMatched = user
     ? await bcrypt.compare(payload.password, user.password)
